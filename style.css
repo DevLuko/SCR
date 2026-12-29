@@ -1,0 +1,368 @@
+/* SCR – paleta: czerń, biel, fiolet, błękit */
+:root{--bg:#F7F7FC;--surface:#FFFFFF;--ink:#0B0B14;--muted:#5D5D78;--line:#E3E1F2;
+--good:#2563EB;--mid:#7C3AED;--bad:#DB2777;--accent:#7C3AED;--accent2:#2563EB;--on-accent:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#07070D;--surface:#12121D;--ink:#F6F6FC;--muted:#A2A2BC;--line:#26263A;
+--good:#5B9DFF;--mid:#A78BFA;--bad:#FF5C9A;--accent:#8B5CF6;--accent2:#3B82F6;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif;
+background:radial-gradient(900px 520px at 92% -120px,color-mix(in srgb,var(--accent) 26%,transparent),transparent),
+radial-gradient(800px 480px at -8% 0,color-mix(in srgb,var(--accent2) 20%,transparent),transparent),var(--bg);background-attachment:fixed}
+h1,h2,.num,.logo{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif}
+.wrap{width:100%;max-width:1800px;margin:0 auto;padding:28px clamp(16px,3.5vw,56px) 48px}
+
+/* nagłówek */
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:20px;min-width:0}
+.logo{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;color:#fff;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;line-height:1;
+background:linear-gradient(135deg,#7C3AED,#2563EB);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 40%,transparent)}
+h1{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}
+.lead{margin:0;max-width:62ch;color:var(--muted)}
+.ctl{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.asof{margin:0;color:var(--muted);font-size:.9rem}
+.profiles{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.profiles button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;transition:border-color .15s}
+.profiles button:hover{border-color:var(--accent)}
+.profiles button[aria-pressed="true"]{background:linear-gradient(135deg,#7C3AED,#2563EB);border-color:transparent;color:#fff}
+
+/* układ */
+.grid{display:grid;grid-template-columns:minmax(340px,480px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.ctl{align-items:flex-start}.profiles{justify-content:flex-start}}
+.side{min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tools input,.tools select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tools input{flex:1 1 150px}.tools select{flex:1 1 150px}
+.tools input:focus,.tools select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.count{margin:0 0 8px;font-size:.85rem;color:var(--muted)}
+
+/* lista spółek */
+.list{display:flex;flex-direction:column;gap:8px;padding:0 4px 0 0;margin:0;list-style:none;max-height:calc(100vh - 260px);min-height:360px;overflow-y:auto}
+@media (max-width:900px){.list{max-height:60vh}}
+.empty{color:var(--muted);padding:14px}
+.item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.item[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.n{display:flex;align-items:baseline;gap:8px;min-width:0}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:1.05rem}
+.code{flex:none;color:var(--accent);font-weight:500;font-size:.82rem;letter-spacing:.05em}
+.s{color:var(--muted);font-size:.88rem}
+.num{margin-left:auto;font-size:1.8rem;font-weight:700}
+
+/* ikony */
+.ico{position:relative;flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#fff;
+font:700 .85rem "Bricolage Grotesque",sans-serif;background:linear-gradient(135deg,hsl(var(--h,250) 72% 56%),hsl(calc(var(--h,250) + 28) 70% 42%))}
+.ico img{position:absolute;inset:0;width:100%;height:100%;padding:7px;background:#fff;object-fit:contain}
+.ico.big{width:60px;height:60px;border-radius:16px;font-size:1.1rem}
+.ico.big img{padding:9px}
+
+/* panel szczegółów */
+.panel{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:24px}
+@media (min-width:901px){.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.head{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.gauge{width:170px;flex:none}
+.gauge .t{fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round}
+.gauge .v{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .5s,stroke .3s}
+.gauge text{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:44px;fill:var(--ink);text-anchor:middle}
+.who{display:flex;align-items:center;gap:16px;min-width:0;flex:1 1 260px}
+h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0;font-size:1.6rem}
+h2 .code{font-family:"IBM Plex Sans",sans-serif;font-size:.95rem}
+.verdict{margin:4px 0 0;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));column-gap:36px}
+.pillar{padding:14px 0;border-top:1px solid var(--line)}
+.pillar .row{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}
+.pillar p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+.spec{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--b))}
+.mk{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--line)}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:6px}
+.foot{margin-top:18px;font-size:.85rem;color:var(--muted);max-width:70ch}
+.err{background:var(--surface);border:1px solid var(--bad);border-radius:10px;padding:16px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Lista: wpisy, litery, gwiazdka i porównanie ===== */
+.list .entry{display:flex;align-items:stretch;gap:6px}
+.entry .item{flex:1;min-width:0;width:auto}
+.acts{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.act{width:34px;height:34px;display:grid;place-items:center;font:inherit;font-size:1.05rem;line-height:1;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0}
+.act:hover{border-color:var(--accent);color:var(--ink)}
+.act.on{color:#fff;background:linear-gradient(135deg,#7C3AED,#2563EB);border-color:transparent}
+.letter{position:sticky;top:0;z-index:2;padding:6px 4px 4px;font:700 .95rem "Bricolage Grotesque",sans-serif;color:var(--accent);background:var(--bg);border-bottom:1px solid var(--line)}
+
+/* ===== Filtry ===== */
+.filters{margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.filters summary{cursor:pointer;font-weight:500}
+.filters[open] summary{margin-bottom:10px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.frow select{flex:1 1 150px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.clear{color:var(--muted);border-style:dashed}
+.chip.stat{cursor:default;color:var(--muted)}
+.chip.stat b{color:var(--ink);font-weight:500;margin-right:4px}
+.chips.stats{margin:0 0 18px}
+
+/* ===== Panel: zakładki, wykres, porównanie ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:-8px 0 20px}
+.tabs button{font:inherit;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:500;border-bottom-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.btn{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.warn{background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.92rem}
+.pillar p.rel{color:var(--accent);font-weight:500}
+.chart{margin:0 0 20px}
+.chartHead,.chartFoot{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted)}
+.chartHead{margin-bottom:6px;font-weight:500}
+.chartHead span:last-child{font-weight:700}
+.chart svg{display:block;width:100%;height:170px}
+.hint{color:var(--muted);max-width:70ch}
+.muted{color:var(--muted)}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+.cmp{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:0}
+.cell{padding:12px 10px;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.cell.lab{color:var(--muted);font-size:.9rem}
+.cell.corner{border-top:0}
+.cell.head{border-top:0}
+.cell .ch{display:flex;align-items:center;gap:10px}
+.cell .ch b{display:block}
+.cell .x{margin-left:auto;font:inherit;font-size:1.2rem;color:var(--muted);background:none;border:0;cursor:pointer;line-height:1}
+.cell .big{font:700 1.8rem "Bricolage Grotesque",sans-serif}
+.spec.sm{height:8px;margin-top:6px}
+.spec.sm .mk{width:14px;height:14px;border-width:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.method h3,.two h3{font-size:1.05rem;margin:18px 0 6px}
+.method h3:first-child{margin-top:0}
+.method p,.method li{color:var(--muted);max-width:75ch}
+.method li{margin-bottom:6px}
+.method b{color:var(--ink);font-weight:500}
+ul.mini{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+ul.mini .item{cursor:pointer}
+@media (max-width:900px){.cmp{grid-template-columns:100px repeat(var(--n),minmax(0,1fr))}}
+
+/* ===== Płynne przejścia, efekty i animacje (wklej na koniec style.css) ===== */
+@keyframes scrFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrDrawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scrAreaFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrMarkerPop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Lista spółek: subtelne podniesienie i podświetlenie */
+.entry {
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+.entry .item {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+.entry .item:hover {
+  transform: translateX(3px);
+}
+.entry .item:active {
+  transform: scale(0.985);
+}
+
+/* Przyciski akcji (gwiazdka, porównanie), filtry, profile i zakładki */
+.act, .chip, .btn, #profiles button, .tabs button {
+  transition: transform 0.16s cubic-bezier(.2,.8,.2,1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.act:hover, .chip:hover, .btn:hover {
+  transform: translateY(-1px);
+}
+.act:active, .chip:active, .btn:active, #profiles button:active, .tabs button:active {
+  transform: scale(0.94);
+}
+
+/* Wejście panelu szczegółów, porównania, zmian i metodologii */
+#detail .head,
+#detail .chips.stats,
+#detail .chart,
+#detail .pillar,
+#detail .cmp,
+#detail .two,
+#detail .method,
+#detail .warn,
+#detail .hint {
+  animation: scrFadeUp 0.35s cubic-bezier(.22,1,.36,1) both;
+}
+#detail .chips.stats { animation-delay: 0.04s; }
+#detail .chart       { animation-delay: 0.08s; }
+#detail .pillar:nth-child(1) { animation-delay: 0.08s; }
+#detail .pillar:nth-child(2) { animation-delay: 0.14s; }
+#detail .pillar:nth-child(3) { animation-delay: 0.20s; }
+#detail .pillar:nth-child(4) { animation-delay: 0.26s; }
+
+/* Animowane koło (gauge) */
+.gauge .v {
+  transition: stroke-dashoffset 0.85s cubic-bezier(.22,1,.36,1), stroke 0.3s ease;
+}
+
+/* Animacja rysowania wykresu kursu */
+.chart svg polyline,
+.chart svg .segLines line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: scrDrawLine 0.85s cubic-bezier(.22,1,.36,1) forwards;
+}
+.chart svg path {
+  animation: scrAreaFade 0.6s ease 0.2s both;
+}
+
+/* Paski ocen (spec): płynne przesuwanie znacznika */
+.spec .mk {
+  transition: left 0.65s cubic-bezier(.22,1,.36,1);
+  animation: scrMarkerPop 0.35s cubic-bezier(.2,.9,.3,1.3) both;
+}
+
+/* Subtelny hover na ikonach spółek */
+.ico {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.item:hover .ico,
+.who:hover .ico {
+  transform: scale(1.06);
+}
+
+/* Szanuj ustawienia systemowe ograniczające ruch */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Dopieszczone wykresy, tooltip i efekty ===== */
+.chartStage {
+  position: relative;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 78%, var(--bg));
+  border: 1px solid var(--line);
+  padding: 6px 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.chartStage svg {
+  height: 176px;
+}
+.cGrid {
+  stroke: color-mix(in srgb, var(--line) 85%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.cRef {
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: .35;
+  vector-effect: non-scaling-stroke;
+}
+.cRef.max { stroke: #22C55E; }
+.cRef.min { stroke: #EF4444; }
+.chgBadge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .82rem;
+  border: 1px solid transparent;
+}
+.chgBadge.up { color: #22C55E; background: color-mix(in srgb, #22C55E 14%, transparent); border-color: color-mix(in srgb, #22C55E 32%, transparent); }
+.chgBadge.dn { color: #EF4444; background: color-mix(in srgb, #EF4444 14%, transparent); border-color: color-mix(in srgb, #EF4444 32%, transparent); }
+.cCrossX, .cDot, .cTip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .14s ease;
+}
+.cCrossX {
+  position: absolute;
+  top: 0; bottom: 0; width: 1px;
+  background: color-mix(in srgb, var(--ink) 32%, transparent);
+  transform: translateX(-50%);
+}
+.cDot {
+  position: absolute;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  transform: translate(-50%, -50%);
+}
+.cTip {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: .8rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 94%, #000);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  z-index: 3;
+}
+.cTip .dt { color: var(--muted); margin-right: 4px; }
+.cTip .up { color: #22C55E; font-weight: 600; }
+.cTip .dn { color: #EF4444; font-weight: 600; }
+.chart.scrub .cCrossX,
+.chart.scrub .cDot,
+.chart.scrub .cTip { opacity: 1; }
+.panel { box-shadow: 0 18px 48px -24px color-mix(in srgb, var(--accent) 28%, transparent); }
+.item[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+/* Interwaly czasowe i przesuwanie wykresu */
+.chartLeft { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rangeBar { display: inline-flex; gap: 4px; }
+.rBtn {
+  font: inherit; font-size: .75rem; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.rBtn:hover { border-color: var(--accent); color: var(--ink); }
+.rBtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chartStage { cursor: crosshair; }
+.chartStage.panning { cursor: grabbing; }
+
+/* Zakładka O spółce */
+.aboutPanel{display:flex;flex-direction:column;gap:14px}
+.aboutHero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,var(--bg));border:1px solid var(--line)}
+.aboutLink{font-size:.9rem;color:var(--accent2);text-decoration:none;word-break:break-all}
+.aboutLink:hover{text-decoration:underline}
+.aboutCard{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--surface) 86%,var(--bg));border:1px solid var(--line)}
+.aboutCardHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.aboutCard h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.aboutCardHead h3{margin:0}
+.aboutBody p{margin:0 0 10px;line-height:1.65;color:var(--ink);font-size:.96rem}
+.aboutBody p:last-child{margin-bottom:0}
+.aboutGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.aboutRow{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.aboutKey{font-size:.78rem;color:var(--muted)}
+.aboutVal{font-size:.95rem;font-weight:600;color:var(--ink);word-break:break-word}
+/* Tooltip wykresu: zmiana względem ostatniego punktu */
+.cTip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cDelta {
+  font-size: .85em;
+  font-weight: 600;
+}
+.cDelta.up { color: #22C55E; }
+.cDelta.dn { color: #EF4444; }
+.cDelta.flat { color: #94A3B8; }
