@@ -1231,7 +1231,7 @@ Promise.all([getJson("data.json"), getJson("history.json").catch(() => ({}))])
     const sectors = [...new Set(companies.map(c => sectorPL(c.sector)).filter(s => s && s !== "–"))].sort((a, b) => a.localeCompare(b, "pl"));
     document.getElementById("sector").innerHTML = `<option value="">Wszystkie sektory</option>` + sectors.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
     selected = visible()[0]?.ticker ?? companies[0].ticker;
-    document.getElementById("asof").textContent = `Dane z notowań: ${(() => { const m = {}; d.forEach(x => { m[x.asof] = (m[x.asof] || 0) + 1; }); return Object.entries(m).sort((p, q) => q[1] - p[1])[0][0]; })()}`;
+    document.getElementById("asof").textContent = `Dane z notowań: ${(() => { const m = {}; d.forEach(x => { m[x.asof] = (m[x.asof] || 0) + 1; }); const entries = Object.entries(m).filter(([k]) => k && k !== "undefined").sort((p, q) => q[1] - p[1]); return entries[0]?.[0] || "–"; })()}`;
     refresh();
   })
   .catch(() => {
@@ -1242,6 +1242,8 @@ Promise.all([getJson("data.json"), getJson("history.json").catch(() => ({}))])
 
 // ===== Nota prawna i modal startowy =====
 (function initDisclaimerUI() {
+  const STORAGE_KEY = "scr.legalAccepted";
+
   if (!document.getElementById("scr-disclaimer-style")) {
     const st = document.createElement("style");
     st.id = "scr-disclaimer-style";
@@ -1324,19 +1326,26 @@ Promise.all([getJson("data.json"), getJson("history.json").catch(() => ({}))])
   }
 
   function ensureFooter() {
-    const host = document.getElementById("detail");
-    if (!host || host.querySelector(".scrLegalFooter")) return;
+    document.querySelectorAll("#detail .scrLegalFooter").forEach(el => el.remove());
+
+    const wrap = document.querySelector(".wrap");
+    const mount = document.getElementById("scrLegalFooterMount") || wrap;
+    if (!mount || mount.querySelector(".scrLegalFooter")) return;
+
     const footer = document.createElement("div");
     footer.className = "scrLegalFooter";
     footer.innerHTML = `
       <div><b>Nota prawna:</b> Materiał ma charakter wyłącznie informacyjny i edukacyjny — nie stanowi rekomendacji ani porady inwestycyjnej w rozumieniu przepisów prawa. Decyzje podejmujesz na własną odpowiedzialność.</div>
       <button type="button" class="scrLegalBtn" id="scrOpenLegal">Pokaż komunikat</button>
     `;
-    host.appendChild(footer);
+    mount.appendChild(footer);
     footer.querySelector("#scrOpenLegal")?.addEventListener("click", () => openModal(true));
   }
 
   function openModal(force = false) {
+    if (!force) {
+      try { if (localStorage.getItem(STORAGE_KEY) === "1") return; } catch {}
+    }
     if (document.getElementById("scrLegalBackdrop")) return;
     const backdrop = document.createElement("div");
     backdrop.id = "scrLegalBackdrop";
@@ -1354,20 +1363,12 @@ Promise.all([getJson("data.json"), getJson("history.json").catch(() => ({}))])
     `;
     document.body.appendChild(backdrop);
     backdrop.querySelector("#scrLegalAcceptBtn")?.addEventListener("click", () => {
-      try { localStorage.setItem(key, "1"); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, "1"); } catch {}
       backdrop.remove();
     });
   }
 
   window.__scrEnsureLegalFooter = ensureFooter;
-  if (false) {
-    const wrapped = function (...args) {
-      const res = renderPanel.apply(this, args);
-      ensureFooter();
-      return res;
-    };
-    renderPanel = wrapped;
-  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => { ensureFooter(); openModal(false); });

@@ -24,7 +24,7 @@ DEFAULT_TICKERS = ["XTB.WA", "PZU.WA", "PKO.WA", "ASB.WA", "SCW.WA", "ALE.WA"]
 
 # Yahoo pod kodem giełdy WSE trzyma też zagraniczne akcje notowane w Warszawie.
 # Zostawiamy tylko spółki z Polski oraz te zagraniczne, które naprawdę są notowane na GPW (wpisane niżej).
-ALLOW_FOREIGN = {"ALE.WA", "ASB.WA", "KER.WA", "AST.WA", "UCG.WA", "PCO.WA"}
+ALLOW_FOREIGN = {"ALE.WA", "ASB.WA", "KER.WA", "AST.WA", "UCG.WA", "PCO.WA", "EBP.WA"}
 
 
 class Skip(Exception):
